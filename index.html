@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devarshi Trivedi — Full Stack Engineer</title>
+<meta name="description" content="Devarshi Trivedi is a full stack engineer in Rajkot, India, building with Go, Vue and Python: product features, ETL pipelines and the CI that keeps them honest.">
+<meta name="theme-color" content="#0C2748">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C2748'/%3E%3Cpath d='M16 6 27 12 16 18 5 12Z' fill='none' stroke='%238FC1FF' stroke-width='1.6'/%3E%3Cpath d='M5 17 16 23 27 17' fill='none' stroke='%23FFB454' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('dt-theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<style>
+  :root {
+    --paper: #EDF1F5;
+    --paper-2: #E1E8EF;
+    --ink: #10223B;
+    --ink-2: #4B5E79;
+    --line: #2459AD;
+    --line-soft: rgba(36, 89, 173, .22);
+    --grid: rgba(36, 89, 173, .07);
+    --accent: #D2401F;
+    --accent-soft: rgba(210, 64, 31, .12);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --pad: clamp(20px, 5vw, 72px);
+  }
+  [data-theme="dark"] {
+    --paper: #0C2748;
+    --paper-2: #113259;
+    --ink: #EAF3FF;
+    --ink-2: #A8C2E3;
+    --line: #8FC1FF;
+    --line-soft: rgba(143, 193, 255, .24);
+    --grid: rgba(143, 193, 255, .06);
+    --accent: #FFB454;
+    --accent-soft: rgba(255, 180, 84, .14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font: 400 17px/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .4s, color .4s;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: var(--paper); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .mono {
+    font: 500 12px/1.4 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- sheet frame (desktop only) ---------- */
+  .frame {
+    position: fixed; inset: 10px; z-index: 5;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+    display: none;
+  }
+  .frame span {
+    position: absolute;
+    font: 400 10px var(--mono);
+    color: var(--ink-2);
+    opacity: .7;
+  }
+  .frame .l { left: -1px; width: 14px; text-align: center; background: var(--paper); transform: translate(-50%, -50%); transition: background-color .4s; }
+  .frame .r { right: -1px; width: 14px; text-align: center; background: var(--paper); transform: translate(50%, -50%); transition: background-color .4s; }
+  @media (min-width: 1000px) { .frame { display: block; } }
+
+  /* ---------- top bar ---------- */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px var(--pad);
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .bar .id { color: var(--line); text-decoration: none; white-space: nowrap; }
+  .bar nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 30px); }
+  .bar nav a {
+    text-decoration: none; color: var(--ink-2);
+    padding: 4px 0; border-bottom: 1px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .bar nav a:hover { color: var(--ink); border-color: var(--accent); }
+  .theme {
+    appearance: none; cursor: pointer;
+    background: none; color: var(--ink);
+    border: 1px solid var(--line-soft); border-radius: 2px;
+    padding: 6px 10px;
+  }
+  .theme:hover { border-color: var(--line); }
+  @media (max-width: 860px) { .bar nav a { display: none; } }
+
+  main { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
+  section { padding: clamp(64px, 10vw, 128px) 0 0; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(24px, 4vw, 64px); align-items: center;
+    padding-top: clamp(36px, 6vw, 80px);
+  }
+  .hero .kicker { color: var(--line); margin: 0 0 18px; }
+  h1 {
+    margin: 0;
+    font: 700 clamp(4.2rem, 12.5vw, 10.5rem)/.82 var(--display);
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+  }
+  h1 span { display: block; }
+  h1 .out {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--line);
+  }
+  .dim {
+    display: flex; align-items: center; gap: 14px;
+    margin: 26px 0 26px; max-width: 560px;
+    color: var(--accent);
+  }
+  .dim::before, .dim::after {
+    content: ""; flex: 1; height: 9px;
+    border-top: 1px solid currentColor;
+    transform: translateY(4px);
+  }
+  .dim::before { border-left: 1px solid currentColor; }
+  .dim::after { border-right: 1px solid currentColor; }
+  .lede { max-width: 33em; margin: 0; font-size: clamp(1.05rem, 1.35vw, 1.22rem); color: var(--ink); }
+  .lede b { font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 20px; border-radius: 2px;
+    border: 1px solid var(--line); color: var(--ink);
+    text-decoration: none; cursor: pointer; background: none;
+    transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.solid { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .btn:not(.solid):hover { background: var(--line-soft); }
+
+  /* ---------- exploded view ---------- */
+  .fig { position: relative; margin: 0; }
+  .fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .fig figcaption {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    color: var(--ink-2); margin-top: 6px;
+  }
+  .fig input[type=range] {
+    flex: 1; min-width: 120px; height: 20px; margin: 0;
+    appearance: none; -webkit-appearance: none; background: none; cursor: ew-resize;
+  }
+  .fig input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--line); }
+  .fig input[type=range]::-moz-range-track { height: 1px; background: var(--line); }
+  .fig input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; margin-top: -7px;
+    background: var(--accent); border: 0; border-radius: 0; transform: rotate(45deg);
+  }
+  .fig input[type=range]::-moz-range-thumb {
+    width: 14px; height: 14px; background: var(--accent); border: 0; border-radius: 0; transform: rotate(45deg);
+  }
+  .plate { cursor: pointer; }
+  .plate .top { fill: var(--paper-2); stroke: var(--line); stroke-width: 1.4; stroke-linejoin: round; transition: fill .25s; }
+  .plate .side { fill: var(--paper); stroke: var(--line); stroke-width: 1.4; stroke-linejoin: round; transition: fill .25s; }
+  .plate .side.dk { fill: var(--line-soft); }
+  .plate .deco { fill: none; stroke: var(--line); stroke-width: 1; opacity: .75; }
+  .plate .hole { fill: var(--paper); stroke: var(--line); stroke-width: 1; }
+  .plate .lead { stroke: var(--ink-2); stroke-width: 1; fill: none; }
+  .plate .bal { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; transition: fill .25s, stroke .25s; }
+  .plate .num { font: 500 15px var(--mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; transition: fill .25s; }
+  .plate .lbl { font: 500 12px var(--mono); letter-spacing: .14em; fill: var(--ink-2); text-anchor: end; dominant-baseline: central; transition: fill .25s; }
+  .plate.hot .top { fill: var(--accent-soft); stroke: var(--accent); }
+  .plate.hot .side { stroke: var(--accent); }
+  .plate.hot .bal { fill: var(--accent); stroke: var(--accent); }
+  .plate.hot .num { fill: var(--paper); }
+  .plate.hot .lbl { fill: var(--accent); }
+  .axis { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 14 5 2 5; opacity: .55; }
+
+  /* ---------- section heads ---------- */
+  .head {
+    display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 8px 22px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px; margin-bottom: clamp(24px, 4vw, 44px);
+  }
+  .head .mono { color: var(--accent); grid-column: 1 / -1; }
+  h2 {
+    margin: 0;
+    font: 600 clamp(2.4rem, 5.4vw, 4.4rem)/.92 var(--display);
+    text-transform: uppercase; letter-spacing: 0;
+  }
+  .head p { margin: 0; max-width: 34em; justify-self: end; color: var(--ink-2); font-size: .96rem; }
+  @media (max-width: 760px) { .head { grid-template-columns: 1fr; } .head p { justify-self: start; } }
+
+  /* ---------- parts list ---------- */
+  .bom { width: 100%; border-collapse: collapse; }
+  .bom th {
+    text-align: left; padding: 10px 14px;
+    border: 1px solid var(--line-soft); color: var(--ink-2);
+    font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  }
+  .bom td { padding: 16px 14px; border: 1px solid var(--line-soft); vertical-align: top; }
+  .bom tbody tr { cursor: default; transition: background-color .2s; }
+  .bom tbody tr.hot { background: var(--accent-soft); }
+  .bom .it { width: 64px; font: 500 15px var(--mono); color: var(--line); }
+  .bom tr.hot .it { color: var(--accent); }
+  .bom .pt { font: 600 1.55rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+  .bom .sp { font-weight: 500; }
+  .bom .us { color: var(--ink-2); font-size: .93rem; }
+  @media (max-width: 760px) {
+    .bom thead { display: none; }
+    .bom, .bom tbody, .bom tr, .bom td { display: block; }
+    .bom tr { border: 1px solid var(--line-soft); margin-bottom: 12px; padding: 14px 16px; position: relative; }
+    .bom td { border: 0; padding: 0; }
+    .bom .it { position: absolute; right: 16px; top: 14px; width: auto; }
+    .bom .sp { margin: 8px 0 4px; }
+  }
+  .fasteners { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-top: 22px; }
+  .fasteners > span:first-child { color: var(--ink-2); margin-right: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line-soft); border-radius: 2px;
+    padding: 6px 11px; font: 500 12px var(--mono); letter-spacing: .06em;
+  }
+  .chip i { width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; }
+
+  /* ---------- sub-assemblies ---------- */
+  .asm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .card {
+    position: relative;
+    border: 1px solid var(--line-soft);
+    background: color-mix(in srgb, var(--paper-2) 55%, transparent);
+    padding: clamp(20px, 2.6vw, 34px);
+    transition: border-color .25s, transform .25s;
+  }
+  .card::before, .card::after {
+    content: ""; position: absolute; width: 12px; height: 12px;
+    border: solid var(--line); border-width: 0;
+    transition: width .25s, height .25s, border-color .25s;
+  }
+  .card::before { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; }
+  .card::after { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
+  .card:hover { border-color: var(--line); }
+  .card:hover::before, .card:hover::after { width: 28px; height: 28px; border-color: var(--accent); }
+  .card header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--ink-2); margin-bottom: 14px; }
+  .card header .no { color: var(--accent); }
+  h3 {
+    margin: 0 0 4px;
+    font: 600 clamp(1.9rem, 3vw, 2.6rem)/1 var(--display);
+    text-transform: uppercase; letter-spacing: .01em;
+  }
+  .card .role { color: var(--line); margin: 0 0 14px; }
+  .card p { margin: 0 0 14px; }
+  .card ol { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  .card ol li {
+    counter-increment: n; position: relative;
+    padding: 9px 0 9px 38px; border-top: 1px dashed var(--line-soft);
+    font-size: .97rem;
+  }
+  .card ol li::before {
+    content: counter(n, decimal-leading-zero);
+    position: absolute; left: 0; top: 11px;
+    font: 500 12px var(--mono); color: var(--line);
+  }
+  .mat { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }
+  .mat > span:first-child { color: var(--ink-2); margin-right: 4px; }
+  .mat b {
+    font: 500 12px var(--mono); letter-spacing: .04em;
+    padding: 4px 9px; border: 1px solid var(--line); border-radius: 2px; color: var(--line);
+  }
+  .card .go { margin: 20px 0 0; }
+  #tinkering .card { display: flex; flex-direction: column; }
+  #tinkering .card ol { flex: 1; }
+  @media (min-width: 861px) { #tinkering .card ol li { min-height: calc(3.2em + 19px); } }
+  .card.lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 4vw, 56px); }
+  .card.lead h3 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: .9; }
+  .card.lead .intro { font-size: 1.08rem; }
+  @media (max-width: 860px) { .asm, .card.lead { grid-template-columns: 1fr; } }
+
+  /* ---------- revisions ---------- */
+  .rev { width: 100%; border-collapse: collapse; }
+  .rev th, .rev td { border: 1px solid var(--line-soft); padding: 14px; text-align: left; vertical-align: top; }
+  .rev th { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+  .rev .r {
+    width: 70px; text-align: center;
+    font: 700 2.2rem/1 var(--display); color: var(--line);
+  }
+  .rev tr.now .r { color: var(--accent); }
+  .rev .d { white-space: nowrap; font: 400 13px var(--mono); color: var(--ink-2); }
+  .rev .t { font: 600 1.5rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .rev .t small { display: block; margin-top: 4px; font: 400 .95rem/1.5 var(--body); text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+  .live { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); }
+  .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  @media (max-width: 640px) {
+    .rev thead { display: none; }
+    .rev, .rev tbody, .rev tr, .rev td { display: block; }
+    .rev tr { border: 1px solid var(--line-soft); margin-bottom: 12px; padding: 14px 16px; }
+    .rev td { border: 0; padding: 0; }
+    .rev .r { width: auto; text-align: left; }
+    .rev .d { margin: 4px 0 8px; }
+  }
+
+  /* ---------- notes + cert ---------- */
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .notes { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  .notes li { counter-increment: n; display: grid; grid-template-columns: 52px 1fr; padding: 20px 0; border-bottom: 1px solid var(--line-soft); }
+  .notes li:first-child { padding-top: 0; }
+  .notes li::before { content: counter(n) "."; font: 600 2rem/1 var(--display); color: var(--line); }
+  .notes h4 { margin: 0 0 6px; font: 600 1.5rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .notes p { margin: 0; color: var(--ink-2); }
+  .cert { border: 1px solid var(--line); padding: 26px; position: relative; }
+  .cert .mono { color: var(--ink-2); }
+  .cert h4 { margin: 12px 0 6px; font: 600 2rem/1 var(--display); text-transform: uppercase; }
+  .cert p { margin: 0; color: var(--ink-2); }
+  .cert .score { display: flex; align-items: baseline; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line-soft); }
+  .cert .score b { font: 700 4.2rem/.8 var(--display); color: var(--accent); }
+
+  /* ---------- title block ---------- */
+  .tb {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    border: 2px solid var(--line); margin-top: clamp(24px, 4vw, 44px);
+  }
+  .tb > div { padding: 14px 18px; border: solid var(--line-soft); border-width: 0 1px 1px 0; min-width: 0; }
+  .tb .k { display: block; color: var(--ink-2); font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; }
+  .tb .v { font: 600 1.35rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+  .tb .big { grid-column: 1 / -1; padding: clamp(22px, 4vw, 44px) 18px; position: relative; overflow: hidden; }
+  .tb .big > a {
+    display: inline-block; max-width: 100%;
+    font: 500 clamp(1.05rem, 2vw, 1.4rem)/1.3 var(--mono);
+    text-decoration: none; padding-bottom: 4px;
+    overflow-wrap: anywhere;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat;
+    transition: background-size .35s, color .25s;
+  }
+  .tb .big > a:hover { background-size: 100% 2px; color: var(--accent); }
+  .tb .big .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .stamp {
+    position: absolute; right: clamp(14px, 4vw, 48px); top: 18px;
+    border: 2px solid var(--accent); color: var(--accent);
+    padding: 7px 12px; transform: rotate(-7deg);
+    font: 600 12px var(--mono); letter-spacing: .16em; text-transform: uppercase;
+    opacity: .85;
+  }
+  @media (max-width: 760px) {
+    .tb { grid-template-columns: 1fr; }
+    .stamp { position: static; display: inline-block; margin-bottom: 18px; }
+  }
+  footer { padding: 28px var(--pad) 40px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; max-width: 1320px; margin: 0 auto; }
+
+  /* ---------- reveal ---------- */
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .fig { max-width: 520px; margin: 0 auto; width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .js .rv { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="frame" aria-hidden="true">
+  <span class="l" style="top:20%">A</span><span class="l" style="top:40%">B</span><span class="l" style="top:60%">C</span><span class="l" style="top:80%">D</span>
+  <span class="r" style="top:20%">A</span><span class="r" style="top:40%">B</span><span class="r" style="top:60%">C</span><span class="r" style="top:80%">D</span>
+</div>
+
+<div class="bar">
+  <a class="id mono" href="#top">Devarshi Trivedi</a>
+  <nav class="mono" aria-label="Sections">
+    <a href="#parts">Skills</a>
+    <a href="#assemblies">Projects</a>
+    <a href="#tinkering">AI tinkering</a>
+    <a href="#revisions">Experience</a>
+    <a href="#notes">Beyond code</a>
+    <a href="#contact">Contact</a>
+    <button class="theme mono" type="button" id="theme" aria-label="Switch colour theme">Light mode</button>
+  </nav>
+</div>
+
+<main id="top">
+
+  <div class="hero">
+    <div>
+      <p class="kicker mono">Portfolio · Rajkot, India</p>
+      <h1><span>Devarshi</span><span class="out">Trivedi</span></h1>
+      <div class="dim mono"><span>Full stack engineer</span></div>
+      <p class="lede">I build products end to end: <b>Go and Python services</b> behind <b>Vue and Nuxt interfaces</b>, the <b>ETL pipelines</b> that feed them, and the <b>CI</b> that keeps them honest. Currently shipping software for manufacturers at Improwised Technologies.</p>
+      <div class="cta">
+        <a class="btn solid mono" href="#contact">Start a conversation</a>
+        <a class="btn mono" href="#assemblies">See the work ↓</a>
+        <a class="btn mono" href="https://github.com/devarshi-007" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <svg id="xv" viewBox="0 0 620 670" role="img" aria-label="Exploded view of a five-layer software stack: interface, services, pipelines, data and delivery. The parts list below describes each layer."></svg>
+      <figcaption class="mono">
+        <label for="ex">My stack · drag to assemble</label>
+        <input id="ex" type="range" min="0" max="100" value="100" aria-label="Explode or assemble the stack diagram">
+      </figcaption>
+    </figure>
+  </div>
+
+  <section id="parts">
+    <div class="head rv">
+      <span class="mono">01 — Skills</span>
+      <h2>What I work with</h2>
+      <p>Five layers of the stack, numbered to match the diagram above. Hover a row to find it there.</p>
+    </div>
+    <table class="bom rv">
+      <thead><tr><th>No.</th><th>Layer</th><th>Tools</th><th>Used in</th></tr></thead>
+      <tbody>
+        <tr data-part="1"><td class="it">01</td><td class="pt">Interface</td><td class="sp">Vue.js · Nuxt.js · HTML, CSS and JavaScript</td><td class="us">Bom System, Apricot, Weatherly</td></tr>
+        <tr data-part="2"><td class="it">02</td><td class="pt">Services</td><td class="sp">Go (Fiber) · Python (Frappe) · PHP (Laravel)</td><td class="us">Bom System, ERPNext-Projects-Plus, Weatherly</td></tr>
+        <tr data-part="3"><td class="it">03</td><td class="pt">Pipelines</td><td class="sp">ETL in Node.js · Python with Pandas and Matplotlib</td><td class="us">Bom System, Artisan Data Analysis</td></tr>
+        <tr data-part="4"><td class="it">04</td><td class="pt">Data</td><td class="sp">SQL · reconciliation and fault tolerance</td><td class="us">ERPNext-Projects-Plus</td></tr>
+        <tr data-part="5"><td class="it">05</td><td class="pt">Delivery</td><td class="sp">Docker · GitHub Actions · CI/CD · coverage analysis · PR templates</td><td class="us">Bom System</td></tr>
+      </tbody>
+    </table>
+    <div class="fasteners rv">
+      <span class="mono">Soft skills</span>
+      <span class="chip"><i></i>Team management</span>
+      <span class="chip"><i></i>Client communication</span>
+      <span class="chip"><i></i>Quick adapter</span>
+    </div>
+  </section>
+
+  <section id="assemblies">
+    <div class="head rv">
+      <span class="mono">02 — Projects</span>
+      <h2>Things I've shipped</h2>
+      <p>Five projects at Improwised Technologies, newest first.</p>
+    </div>
+    <div class="asm">
+
+      <article class="card lead rv">
+        <div>
+          <header class="mono"><span class="no">Project 05</span><span>Jun 2024 — Present</span></header>
+          <h3>Bom System</h3>
+          <p class="role mono">Full stack developer</p>
+          <p class="intro">Software from a France-based startup that helps the manufacturing industry move faster. I work across the product, from Vue screens to the Go backend to the pipelines that bring customer data in.</p>
+          <div class="mat"><span class="mono">Stack</span><b>Go</b><b>Vue</b><b>Node.js</b><b>GitHub Actions</b></div>
+        </div>
+        <ol>
+          <li>Built and extended critical product features in Go on the backend and Vue on the frontend.</li>
+          <li>Run a critical Node.js microservice that handles ETL and Excel data integration.</li>
+          <li>Optimized the core ETL pipelines for scale and accuracy on high-volume data.</li>
+          <li>Resolved security vulnerabilities reported by third-party organizations.</li>
+          <li>Set up the CI/CD workflow with coverage analysis, plus a separate GitHub Action that runs ETL test cases only when a change calls for it.</li>
+          <li>Designed and enforced PR templates so critical review steps don't get skipped.</li>
+          <li>Covered production support, holidays included, to fix bugs and deliver key features to clients on time.</li>
+        </ol>
+      </article>
+
+      <article class="card rv">
+        <header class="mono"><span class="no">Project 04</span><span>May 2024 — Jun 2024</span></header>
+        <h3>Artisan Data Analysis</h3>
+        <p class="role mono">Data analysis</p>
+        <ol>
+          <li>Analyzed client data to identify the high-profit stores.</li>
+          <li>Evaluated store revenue and found the top-performing products.</li>
+          <li>Delivered insights the client could act on to improve product performance and profitability across stores.</li>
+        </ol>
+        <div class="mat"><span class="mono">Stack</span><b>Python</b><b>Pandas</b><b>Matplotlib</b></div>
+      </article>
+
+      <article class="card rv">
+        <header class="mono"><span class="no">Project 03</span><span>Nov 2023 — May 2024</span></header>
+        <h3>ERPNext-Projects-Plus</h3>
+        <p class="role mono">Full stack developer</p>
+        <ol>
+          <li>A Jira-inspired task management system integrated with the company ERP.</li>
+          <li>Tasks show commit history, pull requests and status right inside the ERP interface.</li>
+          <li>Fault-tolerant reconciliation keeps data from being lost during ERP downtime.</li>
+        </ol>
+        <div class="mat"><span class="mono">Stack</span><b>Python</b><b>JavaScript</b><b>Frappe</b></div>
+      </article>
+
+      <article class="card rv">
+        <header class="mono"><span class="no">Project 02</span><span>Apr 2023 — Nov 2023</span></header>
+        <h3>Apricot</h3>
+        <p class="role mono">Full stack developer</p>
+        <ol>
+          <li>An interview management system inside ERPNext that streamlines hiring.</li>
+          <li>Includes a code-round platform, similar to HackerRank, so coding assessments happen in the ERP.</li>
+          <li>Interview events schedule themselves, and interviewers are unassigned automatically when a task completes.</li>
+        </ol>
+        <div class="mat"><span class="mono">Stack</span><b>Vue.js</b><b>Python</b><b>Frappe</b></div>
+      </article>
+
+      <article class="card rv">
+        <header class="mono"><span class="no">Project 01</span><span>Feb 2023 — Apr 2023</span></header>
+        <h3>Weatherly</h3>
+        <p class="role mono">Full stack intern</p>
+        <ol>
+          <li>A weather monitoring system built during my internship.</li>
+          <li>Shows each station's current weather, gas parameters and AQI.</li>
+        </ol>
+        <div class="mat"><span class="mono">Stack</span><b>Vue.js</b><b>Go</b><b>Fiber</b></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="tinkering">
+    <div class="head rv">
+      <span class="mono">03 — Side projects</span>
+      <h2>Tinkering with AI</h2>
+      <p>Things I build in my own time by directing AI coding tools, then reviewing and testing the result myself.</p>
+    </div>
+    <div class="asm">
+
+      <article class="card rv">
+        <header class="mono"><span class="no">Game</span><span>Live</span></header>
+        <h3>The Last Light</h3>
+        <p class="role mono">Browser platformer</p>
+        <ol>
+          <li>A ten-chapter story platformer that runs in the browser, on desktop and phone.</li>
+          <li>Plain JavaScript and canvas, with no libraries and no build step.</li>
+          <li>All art and sound are generated in code, so there are no image or audio files.</li>
+        </ol>
+        <div class="mat"><span class="mono">Stack</span><b>JavaScript</b><b>Canvas</b><b>Vercel</b></div>
+        <p class="go"><a class="btn mono" href="https://the-last-light-seven.vercel.app" target="_blank" rel="noopener">Play the game ↗</a></p>
+      </article>
+
+      <article class="card rv">
+        <header class="mono"><span class="no">Learning site</span><span>34 courses</span></header>
+        <h3>Under the Hood</h3>
+        <p class="role mono">Interactive courses</p>
+        <ol>
+          <li>Interactive courses on how things work, from computers, compilers and operating systems to space and physics.</li>
+          <li>Every lesson is a hands-on scene you can play with, not a wall of text.</li>
+          <li>Each course goes through a fact-check and a browser test before it is published.</li>
+        </ol>
+        <div class="mat"><span class="mono">Stack</span><b>JavaScript</b><b>SVG</b><b>HTML/CSS</b></div>
+        <p class="go"><a class="btn mono" href="https://under-hood.vercel.app/" target="_blank" rel="noopener">Open the courses ↗</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="revisions">
+    <div class="head rv">
+      <span class="mono">04 — Experience</span>
+      <h2>How I got here</h2>
+      <p>My roles so far, newest first.</p>
+    </div>
+    <table class="rev rv">
+      <thead><tr><th>No.</th><th>Dates</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr class="now"><td class="r">03</td><td class="d">Aug 2023 — Present<br><span class="live mono">Current</span></td><td class="t">Software Developer<small>Improwised Technologies Pvt. Ltd.</small></td></tr>
+        <tr><td class="r">02</td><td class="d">Feb 2023 — Aug 2023</td><td class="t">Software Developer Intern<small>Improwised Technologies Pvt. Ltd.</small></td></tr>
+        <tr><td class="r">01</td><td class="d">Jul 2022 — Mar 2023</td><td class="t">Campus Ambassador<small>E-Cell, IIT Bombay. Built entrepreneurship awareness on campus.</small></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="notes">
+    <div class="head rv">
+      <span class="mono">05 — Beyond code</span>
+      <h2>Beyond the code</h2>
+      <p>What I do at Improwised when I'm not shipping features.</p>
+    </div>
+    <div class="two">
+      <ol class="notes rv">
+        <li><div><h4>Technical interviewer</h4><p>I conduct technical interview rounds for software developer and senior software developer positions as part of the company's hiring process.</p></div></li>
+        <li><div><h4>Technical tutor</h4><p>I worked with the CTO, CFO and Head of Engineering to show what AI can do, and ran an experiment with OpenBMB/ChatDev.</p></div></li>
+        <li><div><h4>How I work</h4><p>Self-motivated, comfortable in a cross-functional team, and quick to pick up whatever technology the problem needs.</p></div></li>
+      </ol>
+      <aside class="cert rv">
+        <span class="mono">Education</span>
+        <h4>Bachelor of Computer Engineering</h4>
+        <p>V.V.P. Engineering College, Rajkot</p>
+        <div class="score"><b>9.21</b><span class="mono">CGPA</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="head rv">
+      <h2>Let's build something</h2>
+      <p>Got a complex problem that needs both ends of the stack? Write to me.</p>
+    </div>
+    <div class="tb rv">
+      <div class="big">
+        <span class="k">Email</span>
+        <a href="mailto:trivedidevarshi02@gmail.com">trivedidevarshi02@gmail.com</a>
+        <div class="row">
+          <a class="btn solid mono" href="mailto:trivedidevarshi02@gmail.com">Write an email</a>
+          <button class="btn mono" type="button" id="copy">Copy address</button>
+          <a class="btn mono" href="https://github.com/devarshi-007" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div><span class="k">Name</span><span class="v">Devarshi Trivedi</span></div>
+      <div><span class="k">Location</span><span class="v">Rajkot, Gujarat, India</span></div>
+      <div><span class="k">Role</span><span class="v">Full Stack Engineer</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="mono">
+  <span>© <span id="yr">2026</span> Devarshi Trivedi</span>
+  <span>Rajkot, Gujarat, India</span>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+
+  /* ----- theme ----- */
+  var tBtn = document.getElementById('theme');
+  function label() { tBtn.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; }
+  label();
+  tBtn.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('dt-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+
+  /* ----- exploded view ----- */
+  var svg = document.getElementById('xv');
+  var CX = 320, W = 170, H = 85, GAP = 82;
+  var names = ['Interface', 'Services', 'Pipelines', 'Data', 'Delivery'];
+  var thick = [12, 14, 14, 14, 24];
+  var plates = [];
+
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(n);
+    return n;
+  }
+  function pts(a) { return a.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+
+  el('line', { class: 'axis', x1: CX, y1: 24, x2: CX, y2: 656 });
+
+  for (var i = 4; i >= 0; i--) (function (i) {
+    var y = 292 + i * 20, t = thick[i];
+    /* P(u,v): a point on the top face, u along the right edge, v along the left */
+    function P(u, v) { return [CX + (u - v) * W, y - H + (u + v) * H]; }
+    var T = P(0, 0), R = P(1, 0), B = P(1, 1), L = P(0, 1);
+    var g = el('g', { class: 'plate', 'data-part': i + 1 });
+    el('polygon', { class: 'side dk', points: pts([L, B, [B[0], B[1] + t], [L[0], L[1] + t]]) }, g);
+    el('polygon', { class: 'side', points: pts([B, R, [R[0], R[1] + t], [B[0], B[1] + t]]) }, g);
+    el('polygon', { class: 'top', points: pts([T, R, B, L]) }, g);
+
+    if (i === 0) {
+      el('polygon', { class: 'deco', points: pts([P(.12, .12), P(.88, .12), P(.88, .88), P(.12, .88)]) }, g);
+      el('polyline', { class: 'deco', points: pts([P(.12, .28), P(.88, .28)]) }, g);
+      el('polyline', { class: 'deco', points: pts([P(.36, .28), P(.36, .88)]) }, g);
+    } else if (i === 1) {
+      [[.8, .2], [.5, .5], [.2, .8]].forEach(function (c) {
+        var p = P(c[0], c[1]);
+        el('ellipse', { class: 'hole', cx: p[0], cy: p[1], rx: 26, ry: 13 }, g);
+        el('ellipse', { class: 'deco', cx: p[0], cy: p[1], rx: 12, ry: 6 }, g);
+      });
+    } else if (i === 2) {
+      [.26, .42, .58, .74].forEach(function (v, k) {
+        var a = P(.14, v), b = P(.86, v);
+        el('polyline', { class: 'deco', points: pts([a, b]) }, g);
+        var d = P(k % 2 ? .3 : .64, v);
+        el('ellipse', { class: 'hole', cx: d[0], cy: d[1], rx: 7, ry: 3.5 }, g);
+      });
+    } else if (i === 3) {
+      [.2, .4, .6, .8].forEach(function (s) {
+        el('polyline', { class: 'deco', points: pts([P(s, .1), P(s, .9)]) }, g);
+        el('polyline', { class: 'deco', points: pts([P(.1, s), P(.9, s)]) }, g);
+      });
+    } else {
+      [[.12, .12], [.88, .12], [.12, .88], [.88, .88]].forEach(function (c) {
+        var p = P(c[0], c[1]);
+        el('ellipse', { class: 'hole', cx: p[0], cy: p[1], rx: 10, ry: 5 }, g);
+      });
+      el('polygon', { class: 'deco', points: pts([P(.3, .3), P(.7, .3), P(.7, .7), P(.3, .7)]) }, g);
+    }
+
+    el('polyline', { class: 'lead', points: pts([[R[0] - 14, R[1] - 4], [R[0] + 44, R[1] - 34], [R[0] + 62, R[1] - 34]]) }, g);
+    el('circle', { class: 'bal', cx: R[0] + 78, cy: R[1] - 34, r: 16 }, g);
+    el('text', { class: 'num', x: R[0] + 78, y: R[1] - 33 }, g).textContent = i + 1;
+    el('polyline', { class: 'lead', points: pts([[L[0] - 6, L[1]], [L[0] - 20, L[1]]]) }, g);
+    el('text', { class: 'lbl', x: L[0] - 26, y: L[1] + 1 }, g).textContent = names[i].toUpperCase();
+
+    plates[i] = g;
+    g.addEventListener('mouseenter', function () { hot(i + 1, true); });
+    g.addEventListener('mouseleave', function () { hot(i + 1, false); });
+  })(i);
+
+  function explode(e) {
+    for (var i = 0; i < 5; i++) plates[i].setAttribute('transform', 'translate(0 ' + ((i - 2) * GAP * e).toFixed(2) + ')');
+  }
+  var slider = document.getElementById('ex');
+  slider.addEventListener('input', function () { explode(slider.value / 100); });
+
+  if (reduce) { explode(1); }
+  else {
+    explode(0); slider.value = 0;
+    var t0 = null;
+    setTimeout(function () {
+      requestAnimationFrame(function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 1500);
+        var e = 1 - Math.pow(1 - p, 4);
+        explode(e); slider.value = Math.round(e * 100);
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }, 450);
+  }
+
+  /* ----- parts list <-> drawing ----- */
+  var rows = document.querySelectorAll('.bom tbody tr');
+  function hot(n, on) {
+    plates[n - 1].classList.toggle('hot', on);
+    rows[n - 1].classList.toggle('hot', on);
+  }
+  rows.forEach(function (r) {
+    var n = +r.dataset.part;
+    r.addEventListener('mouseenter', function () { hot(n, true); });
+    r.addEventListener('mouseleave', function () { hot(n, false); });
+  });
+
+  /* ----- copy email ----- */
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    var done = function () {
+      copy.textContent = 'Copied';
+      setTimeout(function () { copy.textContent = 'Copy address'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('trivedidevarshi02@gmail.com').then(done, function () { copy.textContent = 'Press Ctrl+C on the address'; });
+    } else { copy.textContent = 'Select the address above'; }
+  });
+
+  /* ----- reveal on scroll ----- */
+  var rv = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    rv.forEach(function (n) { n.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (n) { io.observe(n); });
+  }
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
