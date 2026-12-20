@@ -178,6 +178,9 @@
 
   footer { padding: 48px var(--pad) 40px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; max-width: 1320px; margin: 0 auto; }
   footer a { text-decoration: none; }
+  a.home { display: inline-flex; align-items: center; gap: 10px; }
+  .back { width: 16px; height: 10px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  a.home:hover .back { transform: translateX(-3px); }
   footer a:hover { color: var(--accent); }
 
   @media (max-width: 520px) {
@@ -192,7 +195,7 @@
 <body>
 
 <div class="bar">
-  <a class="mono" href="index.html">← Devarshi Trivedi · Portfolio</a>
+  <a class="mono home" href="index.html"><svg class="back" viewBox="0 0 16 10" aria-hidden="true"><path d="M15 5H2M6 1 2 5l4 4"/></svg><span>Devarshi Trivedi · Portfolio</span></a>
   <button class="theme mono" type="button" id="theme" aria-label="Switch colour theme">Light mode</button>
 </div>
 
@@ -207,7 +210,7 @@
 
 <footer class="mono">
   <span>© <span id="yr">2026</span> Devarshi Trivedi</span>
-  <a href="index.html">← Back to the portfolio</a>
+  <a class="home" href="index.html"><svg class="back" viewBox="0 0 16 10" aria-hidden="true"><path d="M15 5H2M6 1 2 5l4 4"/></svg><span>Back to the portfolio</span></a>
 </footer>
 
 <script>
