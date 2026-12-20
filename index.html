@@ -293,7 +293,38 @@
   .card .go { margin: 20px 0 0; }
   #tinkering .card { display: flex; flex-direction: column; }
   #tinkering .card ol { flex: 1; }
-  @media (min-width: 861px) { #tinkering .card ol li { min-height: calc(3.2em + 19px); } }
+  @media (min-width: 861px) { #tinkering .card ol li { min-height: calc(4.8em + 19px); } }
+  .more {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 18px clamp(18px, 3vw, 36px); flex-wrap: wrap;
+    margin-top: 20px; padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.6vw, 34px);
+    border: 2px solid var(--accent); background: var(--accent-soft);
+    text-decoration: none;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .more::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
+    background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+    animation: sweep 4.5s ease-in-out infinite;
+  }
+  @keyframes sweep { 0%, 55% { left: -40%; } 100% { left: 120%; } }
+  .more:hover { transform: translateY(-3px); box-shadow: 8px 8px 0 var(--accent-soft); }
+  .more .seal { width: 96px; height: 96px; flex: none; overflow: visible; }
+  .more .seal .ring { transform-origin: 60px 60px; animation: spin 24s linear infinite; }
+  .more:hover .seal .ring { animation-duration: 6s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .more .seal .o { fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+  .more .seal .in { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+  .more .seal text { font: 500 8.6px var(--mono); fill: var(--accent); letter-spacing: .08em; }
+  .more .seal .g { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .more .seal .tick circle { fill: var(--accent); stroke: var(--paper); stroke-width: 2.5; }
+  .more .seal .tick path { fill: none; stroke: var(--paper); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .more .w { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 4px; }
+  .more .w .mono { color: var(--accent); }
+  .more .t { font: 600 clamp(1.9rem, 3.4vw, 3rem)/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+  .more .d { color: var(--ink-2); }
+  .more .btn { position: relative; z-index: 1; }
+  @media (min-width: 1100px) { #tinkering .asm { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .card.lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 4vw, 56px); }
   .card.lead h3 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: .9; }
   .card.lead .intro { font-size: 1.08rem; }
@@ -398,7 +429,7 @@
   <nav class="mono" aria-label="Sections">
     <a href="#parts">Skills</a>
     <a href="#assemblies">Projects</a>
-    <a href="#tinkering">AI tinkering</a>
+    <a href="#tinkering">Side projects</a>
     <a href="#revisions">Experience</a>
     <a href="#notes">Beyond code</a>
     <a href="#contact">Contact</a>
@@ -534,13 +565,13 @@
   <section id="tinkering">
     <div class="head rv">
       <span class="mono">03 — Side projects</span>
-      <h2>Tinkering with AI</h2>
+      <h2>Built after hours</h2>
       <p>Things I build in my own time by directing AI coding tools, then reviewing and testing the result myself.</p>
     </div>
     <div class="asm">
 
       <article class="card rv">
-        <header class="mono"><span class="no">Game</span><span>Live</span></header>
+        <header class="mono"><span class="no">Tinkering with AI</span><span>Game · Live</span></header>
         <h3>The Last Light</h3>
         <p class="role mono">Browser platformer</p>
         <ol>
@@ -553,7 +584,7 @@
       </article>
 
       <article class="card rv">
-        <header class="mono"><span class="no">Learning site</span><span>34 courses</span></header>
+        <header class="mono"><span class="no">Tinkering with AI</span><span>42 courses · Live</span></header>
         <h3>Under the Hood</h3>
         <p class="role mono">Interactive courses</p>
         <ol>
@@ -565,7 +596,37 @@
         <p class="go"><a class="btn mono" href="https://under-hood.vercel.app/" target="_blank" rel="noopener">Open the courses ↗</a></p>
       </article>
 
+      <article class="card rv">
+        <header class="mono"><span class="no">Tinkering with AI</span><span>Game · Live</span></header>
+        <h3>Battleship</h3>
+        <p class="role mono">Two-player browser game</p>
+        <ol>
+          <li>Two-player Battleship played directly browser to browser, with no backend, database or accounts.</li>
+          <li>One player hosts a room and shares its code, and the other joins with it.</li>
+          <li>Moves travel over a WebRTC peer-to-peer connection between the two browsers.</li>
+        </ol>
+        <div class="mat"><span class="mono">Stack</span><b>TypeScript</b><b>WebRTC</b><b>GitHub Pages</b></div>
+        <p class="go"><a class="btn mono" href="https://devarshi-007.github.io/battleship/" target="_blank" rel="noopener">Play a round ↗</a></p>
+      </article>
+
     </div>
+
+    <a class="more rv" href="side.html" target="_blank" rel="noopener">
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="mrp" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+        <circle class="o" cx="60" cy="60" r="57"/>
+        <g class="ring"><text><textPath href="#mrp" textLength="278" lengthAdjust="spacing">ADVENT OF SQL · 2026 · ADVENT OF SQL · 2026 · </textPath></text></g>
+        <circle class="in" cx="60" cy="60" r="35"/>
+        <ellipse class="g" cx="60" cy="50" rx="14" ry="5"/><path class="g" d="M46 50v20c0 2.8 6.3 5 14 5s14-2.2 14-5V50M46 60c0 2.800 6.300 5 14 5s14-2.200 14-5"/>
+        <g class="tick"><circle cx="97" cy="97" r="14"/><path d="M90.500 97.500l4.500 4.500 8.500-9.500"/></g>
+      </svg>
+      <span class="w">
+        <span class="mono">New · Badge board</span>
+        <span class="t">Things I've finished</span>
+        <span class="d">Challenges, courses, projects and papers I finish in my own time each earn a badge here. Latest: Advent of SQL 2026.</span>
+      </span>
+      <span class="btn solid mono">Open the board ↗</span>
+    </a>
   </section>
 
   <section id="revisions">

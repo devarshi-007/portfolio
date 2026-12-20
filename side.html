@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side things — Devarshi Trivedi</title>
+<meta name="description" content="Challenges, courses, projects and papers Devarshi Trivedi has finished in his own time.">
+<meta name="theme-color" content="#0C2748">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C2748'/%3E%3Cpath d='M16 6 27 12 16 18 5 12Z' fill='none' stroke='%238FC1FF' stroke-width='1.6'/%3E%3Cpath d='M5 17 16 23 27 17' fill='none' stroke='%23FFB454' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('dt-theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    --paper: #EDF1F5;
+    --paper-2: #E1E8EF;
+    --ink: #10223B;
+    --ink-2: #4B5E79;
+    --line: #2459AD;
+    --line-soft: rgba(36, 89, 173, .22);
+    --grid: rgba(36, 89, 173, .07);
+    --accent: #D2401F;
+    --accent-soft: rgba(210, 64, 31, .12);
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --pad: clamp(20px, 5vw, 72px);
+  }
+  [data-theme="dark"] {
+    --paper: #0C2748;
+    --paper-2: #113259;
+    --ink: #EAF3FF;
+    --ink-2: #A8C2E3;
+    --line: #8FC1FF;
+    --line-soft: rgba(143, 193, 255, .24);
+    --grid: rgba(143, 193, 255, .06);
+    --accent: #FFB454;
+    --accent-soft: rgba(255, 180, 84, .14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font: 400 17px/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .4s, color .4s;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: var(--paper); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px var(--pad);
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .bar a { color: var(--line); text-decoration: none; white-space: nowrap; }
+  .bar a:hover { color: var(--accent); }
+  .theme {
+    appearance: none; cursor: pointer; background: none; color: var(--ink);
+    border: 1px solid var(--line-soft); border-radius: 2px; padding: 6px 10px;
+  }
+  .theme:hover { border-color: var(--line); }
+
+  main { max-width: 1320px; margin: 0 auto; padding: clamp(36px, 6vw, 80px) var(--pad) 0; }
+  .kicker { color: var(--line); margin: 0 0 14px; }
+  h1 {
+    margin: 0;
+    font: 700 clamp(3.4rem, 9vw, 7rem)/.86 var(--display);
+    text-transform: uppercase; letter-spacing: -.01em;
+  }
+  h1 .out { color: transparent; -webkit-text-stroke: 1.5px var(--line); }
+  .lede { max-width: 36em; margin: 22px 0 0; color: var(--ink-2); font-size: clamp(1rem, 1.3vw, 1.15rem); }
+
+  /* ---------- filters ---------- */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin: clamp(28px, 4vw, 44px) 0 22px; padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .filters button {
+    font: inherit; letter-spacing: inherit; text-transform: inherit;
+    appearance: none; cursor: pointer; background: none; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 11px 16px; border: 1px solid var(--line-soft); border-radius: 2px;
+    transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .filters button:hover { border-color: var(--line); }
+  .filters button i {
+    font-style: normal; min-width: 22px; padding: 1px 6px; text-align: center;
+    border: 1px solid var(--line-soft); border-radius: 2px; color: var(--ink-2);
+  }
+  .filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .filters button[aria-pressed="true"] i { border-color: currentColor; color: inherit; }
+
+  /* ---------- board ---------- */
+  .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 20px; }
+  .item {
+    position: relative; display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 20px;
+    border: 1px solid var(--line-soft);
+    background: color-mix(in srgb, var(--paper-2) 55%, transparent);
+    padding: clamp(18px, 2.2vw, 28px);
+    transition: border-color .25s;
+    animation: pop .4s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(12px); } }
+  .item::before, .item::after {
+    content: ""; position: absolute; width: 12px; height: 12px;
+    border: solid var(--line); border-width: 0;
+    transition: width .25s, height .25s, border-color .25s;
+  }
+  .item::before { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; }
+  .item::after { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
+  .item:hover { border-color: var(--line); }
+  .item:hover::before, .item:hover::after { width: 28px; height: 28px; border-color: var(--accent); }
+  .item:hover .seal .ring { transform: rotate(40deg); }
+  .item .body { display: flex; flex-direction: column; min-width: 0; }
+  .item .meta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--ink-2); margin-bottom: 10px; }
+  .item .meta .ty { color: var(--line); }
+  .item .meta .st { color: var(--accent); }
+  .item h2 {
+    margin: 0 0 6px;
+    font: 600 clamp(1.7rem, 2.4vw, 2.2rem)/1 var(--display);
+    text-transform: uppercase; letter-spacing: .01em;
+  }
+  .item .by { color: var(--ink-2); margin: 0 0 10px; }
+  .item p.txt { margin: 0 0 14px; font-size: .97rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tags b {
+    font: 500 12px var(--mono); letter-spacing: .04em;
+    padding: 4px 9px; border: 1px solid var(--line); border-radius: 2px; color: var(--line);
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    padding: 11px 16px; border-radius: 2px;
+    border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+    transition: background-color .2s, transform .2s;
+  }
+  .btn:hover { transform: translateY(-2px); background: var(--line-soft); }
+
+  /* ---------- badge ---------- */
+  .seal { width: 108px; height: 108px; display: block; overflow: visible; }
+  .seal .ring { transform-origin: 60px 60px; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .seal .o { fill: var(--paper); stroke: var(--line); stroke-width: 1.4; }
+  .seal .in { fill: var(--paper-2); stroke: var(--line); stroke-width: 1; }
+  .seal text { font: 500 8.6px var(--mono); fill: var(--ink-2); letter-spacing: .08em; }
+  .seal .g { fill: none; stroke: var(--line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .seal.done .o { stroke: var(--accent); stroke-width: 2; }
+  .seal.done .in { fill: var(--accent-soft); stroke: var(--accent); }
+  .seal.done .g { stroke: var(--accent); }
+  .seal.done text { fill: var(--accent); }
+  .seal .tick circle { fill: var(--accent); stroke: var(--paper); stroke-width: 2.5; }
+  .seal .tick path { fill: none; stroke: var(--paper); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  .empty {
+    grid-column: 1 / -1; border: 1px dashed var(--line-soft);
+    padding: clamp(28px, 5vw, 56px); text-align: center; color: var(--ink-2);
+  }
+  .empty b { display: block; font: 600 1.8rem/1.1 var(--display); text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+
+  footer { padding: 48px var(--pad) 40px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; max-width: 1320px; margin: 0 auto; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 520px) {
+    .item { grid-template-columns: 1fr; gap: 14px; }
+    .seal { width: 92px; height: 92px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a class="mono" href="index.html">← Devarshi Trivedi · Portfolio</a>
+  <button class="theme mono" type="button" id="theme" aria-label="Switch colour theme">Light mode</button>
+</div>
+
+<main>
+  <p class="kicker mono">Badge board · Always learning</p>
+  <h1>Side <span class="out">things</span></h1>
+  <p class="lede">Challenges, courses, projects and papers I have finished in my own time. Each one earns a badge. Filter the board to see one kind.</p>
+
+  <div class="filters mono" id="filters" role="group" aria-label="Filter the board"></div>
+  <div class="board" id="board" aria-live="polite"></div>
+</main>
+
+<footer class="mono">
+  <span>© <span id="yr">2026</span> Devarshi Trivedi</span>
+  <a href="index.html">← Back to the portfolio</a>
+</footer>
+
+<script>
+(function () {
+  /* ------------------------------------------------------------------
+     THE BOARD. To add something, copy one block and edit it.
+       type   : 'challenge' | 'course' | 'project' | 'paper'
+       done   : true shows the "completed" badge with a tick
+       status : the short label in the card's top-right corner
+     ------------------------------------------------------------------ */
+  var ITEMS = [
+    {
+      type: 'challenge', done: true, status: 'Completed',
+      title: 'Advent of SQL', year: '2026', by: 'Hosted by DB Pro',
+      text: 'An advent calendar of SQL puzzles. I completed the 2026 edition.',
+      tags: ['SQL'],
+      href: 'https://www.dbpro.app/advent-of-sql', cta: 'See the challenge'
+    }
+  ];
+
+  var TYPES = [
+    { key: 'all', label: 'All' },
+    { key: 'challenge', label: 'Challenges', one: 'Challenge' },
+    { key: 'course', label: 'Courses', one: 'Course' },
+    { key: 'project', label: 'Projects', one: 'Project' },
+    { key: 'paper', label: 'Papers', one: 'Paper' }
+  ];
+  var GLYPH = {
+    challenge: '<ellipse class="g" cx="60" cy="50" rx="14" ry="5"/><path class="g" d="M46 50v20c0 2.8 6.3 5 14 5s14-2.2 14-5V50M46 60c0 2.8 6.3 5 14 5s14-2.2 14-5"/>',
+    course: '<path class="g" d="M60 50c-5-4-12-4-17-2v22c5-2 12-2 17 2 5-4 12-4 17-2V48c-5-2-12-2-17 2zM60 50v22"/>',
+    paper: '<path class="g" d="M48 44h16l8 8v24H48zM64 44v8h8M53 58h14M53 64h14M53 70h9"/>',
+    project: '<path class="g" d="M52 48 42 60l10 12M68 48l10 12-10 12M64 46l-8 28"/>'
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function seal(it, i) {
+    var unit = (it.title + ' · ' + it.year + ' · ').toUpperCase();
+    var ring = unit.length < 26 ? unit + unit : unit;
+    return '<svg class="seal' + (it.done ? ' done' : '') + '" viewBox="0 0 120 120" aria-hidden="true">' +
+      '<defs><path id="rp' + i + '" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>' +
+      '<circle class="o" cx="60" cy="60" r="57"/>' +
+      '<g class="ring"><text><textPath href="#rp' + i + '" textLength="278" lengthAdjust="spacing">' + esc(ring) + '</textPath></text></g>' +
+      '<circle class="in" cx="60" cy="60" r="35"/>' + GLYPH[it.type] +
+      (it.done ? '<g class="tick"><circle cx="97" cy="97" r="14"/><path d="M90.500 97.500l4.500 4.500 8.500-9.500"/></g>' : '') +
+      '</svg>';
+  }
+
+  var board = document.getElementById('board');
+  var filters = document.getElementById('filters');
+  var current = 'all';
+
+  function count(k) { return ITEMS.filter(function (it) { return k === 'all' || it.type === k; }).length; }
+
+  function draw() {
+    var list = ITEMS.filter(function (it) { return current === 'all' || it.type === current; });
+    list.sort(function (a, b) { return (b.done ? 1 : 0) - (a.done ? 1 : 0); });
+    if (!list.length) {
+      board.innerHTML = '<div class="empty"><b>Nothing here yet</b>This shelf is still empty. Check back soon.</div>';
+    } else {
+      board.innerHTML = list.map(function (it, i) {
+        var one = TYPES.filter(function (t) { return t.key === it.type; })[0].one;
+        return '<article class="item" style="animation-delay:' + (i * 60) + 'ms">' + seal(it, i) +
+          '<div class="body">' +
+          '<div class="meta mono"><span class="ty">' + one + '</span><span class="st">' + esc(it.status) + '</span></div>' +
+          '<h2>' + esc(it.title) + '</h2>' +
+          '<p class="by mono">' + esc(it.by) + ' · ' + esc(it.year) + '</p>' +
+          '<p class="txt">' + esc(it.text) + '</p>' +
+          '<div class="tags">' + it.tags.map(function (t) { return '<b>' + esc(t) + '</b>'; }).join('') + '</div>' +
+          (it.href ? '<a class="btn mono" href="' + esc(it.href) + '" target="_blank" rel="noopener">' + esc(it.cta) + ' ↗</a>' : '') +
+          '</div></article>';
+      }).join('');
+    }
+    Array.prototype.forEach.call(filters.children, function (b) {
+      b.setAttribute('aria-pressed', b.dataset.k === current ? 'true' : 'false');
+    });
+  }
+
+  filters.innerHTML = TYPES.map(function (t) {
+    return '<button type="button" data-k="' + t.key + '">' + t.label + '<i>' + count(t.key) + '</i></button>';
+  }).join('');
+  filters.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    current = b.dataset.k;
+    try { history.replaceState(null, '', current === 'all' ? location.pathname : '#' + current); } catch (err) {}
+    draw();
+  });
+  var h = location.hash.slice(1);
+  if (TYPES.some(function (t) { return t.key === h; })) current = h;
+  draw();
+
+  /* ----- theme (shared with the portfolio) ----- */
+  var root = document.documentElement, tBtn = document.getElementById('theme');
+  function label() { tBtn.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; }
+  label();
+  tBtn.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('dt-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
